@@ -6,9 +6,11 @@ import {VehicleListComponent} from './features/vehicles/pages/vehicle-list/vehic
 import {routes} from './app.routes';
 import {provideHttpClient} from '@angular/common/http';
 import {NavbarComponent} from './shared/components/navbar/navbar.component';
+import {VehicleCardComponent} from './features/vehicles/components/vehicle-card/vehicle-card.component';
 
 @NgModule({
-  declarations:[AppComponent,VehicleListComponent , NavbarComponent],
+  declarations:[AppComponent,VehicleListComponent ,
+    NavbarComponent , VehicleCardComponent],
   imports:[BrowserModule , RouterModule.forRoot(routes)],
   providers: [provideHttpClient()],
   bootstrap: [AppComponent]
