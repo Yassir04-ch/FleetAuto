@@ -4,11 +4,12 @@ import {Vehicle} from '../../../../core/models/vehicle.model';
 
 @Component({
   selector: 'app-vehicle-list',
-  standalone:true,
-  imports: [],
+  standalone:false,
   templateUrl: './vehicle-list.component.html',
   styleUrl: './vehicle-list.component.css'
 })
-export class VehicleListComponent {
-
+export class VehicleListComponent implements OnInit{
+    ngOnInit(): void {
+        throw new Error("Method not implemented.");
+    }
 }
