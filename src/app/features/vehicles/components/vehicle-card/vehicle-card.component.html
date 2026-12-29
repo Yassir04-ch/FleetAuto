@@ -1,1 +1,16 @@
-<p>vehicle-card works!</p>
+<div>
+  <img [src]="vehicle.image" [alt]="vehicle.brand + ' ' + vehicle.model">
+
+  <h3>{{ vehicle.brand }} {{ vehicle.model }}</h3>
+
+  <p>Catégorie : {{ vehicle.category }}</p>
+
+  <p>Année : {{ vehicle.year }}</p>
+
+  <p>Prix par jour : {{ vehicle.pricePerDay }} DH</p>
+
+  <p>
+    Disponibilité :
+    {{ vehicle.available ? 'Disponible' : 'Non disponible' }}
+  </p>
+</div>

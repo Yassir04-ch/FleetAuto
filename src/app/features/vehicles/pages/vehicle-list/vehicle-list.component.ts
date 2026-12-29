@@ -9,7 +9,13 @@ import {Vehicle} from '../../../../core/models/vehicle.model';
   styleUrl: './vehicle-list.component.css'
 })
 export class VehicleListComponent implements OnInit{
+  vehicles: Vehicle[] = [];
+  constructor(private vehicleService: VehicleService) {}
     ngOnInit(): void {
-        throw new Error("Method not implemented.");
+      this.vehicleService.getVehicles().subscribe({
+        next: (data) => {
+          this.vehicles = data;
+        }
+      })
     }
 }
