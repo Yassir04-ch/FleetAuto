@@ -1,0 +1,21 @@
+<div *ngIf="vehicle">
+
+  <h2>{{ vehicle.brand }} {{ vehicle.model }}</h2>
+
+  <img
+    [src]="vehicle.image"
+    [alt]="vehicle.brand + ' ' + vehicle.model"
+  >
+
+  <p>Catégorie : {{ vehicle.category }}</p>
+  <p>Année : {{ vehicle.year }}</p>
+  <p>Matricule : {{ vehicle.plateNumber }}</p>
+  <p>Prix par jour : {{ vehicle.pricePerDay }} DH</p>
+  <p>Kilométrage : {{ vehicle.mileage }} km</p>
+
+  <p>
+    Disponibilité :
+    {{ vehicle.available ? 'Disponible' : 'Non disponible' }}
+  </p>
+
+</div>

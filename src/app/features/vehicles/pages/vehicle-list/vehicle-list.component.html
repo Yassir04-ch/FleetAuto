@@ -1,3 +1,8 @@
+<p *ngIf="loading">Chargement des véhicules...</p>
+<p *ngIf="errur">{{ errur }}</p>
+<p *ngIf="!loading && !errur && vehicles.length === 0">
+  Aucun véhicule disponible.
+</p>
 <div>
   <app-vehicle-card
     *ngFor="let vehicle of vehicles"

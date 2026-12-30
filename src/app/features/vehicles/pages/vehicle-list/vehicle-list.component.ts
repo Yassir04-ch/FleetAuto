@@ -10,11 +10,20 @@ import {Vehicle} from '../../../../core/models/vehicle.model';
 })
 export class VehicleListComponent implements OnInit{
   vehicles: Vehicle[] = [];
+  loading = false;
+  errur = '';
   constructor(private vehicleService: VehicleService) {}
     ngOnInit(): void {
+    this.loading = true;
+    this.errur = '';
       this.vehicleService.getVehicles().subscribe({
         next: (data) => {
           this.vehicles = data;
+          this.loading = false;
+        },
+        error:()=>{
+          this.errur = 'Erreur lors du chargement des véhicules';
+          this.loading = false;
         }
       })
     }
