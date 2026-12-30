@@ -1,3 +1,28 @@
+<select [(ngModel)]="selectedCategory">
+  <option value="">Toutes les catégories</option>
+  <option value="Citadine">Citadine</option>
+  <option value="Berline">Berline</option>
+  <option value="SUV">SUV</option>
+  <option value="Utilitaire">Utilitaire</option>
+  <option value="Luxe">Luxe</option>
+</select>
+
+<select [(ngModel)]="selectedAvailability">
+  <option value="">Toutes les disponibilités</option>
+  <option value="true">Disponible</option>
+  <option value="false">Non disponible</option>
+</select>
+
+<select [(ngModel)]="selectedSort">
+  <option value="">Ordre par défaut</option>
+  <option value="priceAsc">Prix croissant</option>
+  <option value="priceDesc">Prix décroissant</option>
+  <option value="yearAsc">Année croissante</option>
+  <option value="yearDesc">Année décroissante</option>
+</select>
+
+<label for="search" style="display: block">Rechercher par marque, modèle ou matricule</label>
+<input id="search" type="text" [(ngModel)]="searchTerm" placeholder="Rechercher par marque, modèle ou matricule">
 <p *ngIf="loading">Chargement des véhicules...</p>
 <p *ngIf="errur">{{ errur }}</p>
 <p *ngIf="!loading && !errur && vehicles.length === 0">
@@ -5,7 +30,7 @@
 </p>
 <div>
   <app-vehicle-card
-    *ngFor="let vehicle of vehicles"
+    *ngFor="let vehicle of filteredVehicles"
     [vehicle]="vehicle">
   </app-vehicle-card>
 </div>

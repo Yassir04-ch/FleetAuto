@@ -9,10 +9,17 @@ import {Vehicle} from '../../../../core/models/vehicle.model';
   styleUrl: './vehicle-list.component.css'
 })
 export class VehicleListComponent implements OnInit{
+
   vehicles: Vehicle[] = [];
   loading = false;
   errur = '';
+  searchTerm = '';
+  selectedCategory = '';
+  selectedAvailability = '';
+  selectedSort = '';
+
   constructor(private vehicleService: VehicleService) {}
+
     ngOnInit(): void {
     this.loading = true;
     this.errur = '';
@@ -24,6 +31,30 @@ export class VehicleListComponent implements OnInit{
         error:()=>{
           this.errur = 'Erreur lors du chargement des véhicules';
           this.loading = false;
+        }
+      })
+    }
+
+    get filteredVehicles():Vehicle[] {
+      return this.vehicles.filter(vehicle=>
+        (
+          vehicle.brand.toLowerCase().includes(this.searchTerm.toLowerCase()) ||
+          vehicle.model.toLowerCase().includes(this.searchTerm.toLowerCase()) ||
+          vehicle.plateNumber.toLowerCase().includes(this.searchTerm.toLowerCase())
+          ) && (this.selectedCategory === '' || vehicle.category === this.selectedCategory)
+            && (this.selectedAvailability === '' || String(vehicle.available) === this.selectedAvailability)
+      ).sort((a,b) => {
+        switch (this.selectedSort){
+          case 'priceAsc':
+            return a.pricePerDay - b.pricePerDay
+          case 'priceDesc':
+            return b.pricePerDay - a.pricePerDay
+          case 'yearAsc' :
+            return a.year - b.year
+          case 'yearDesc':
+            return b.year - a.year
+          default:
+            return 0
         }
       })
     }

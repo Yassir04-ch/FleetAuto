@@ -8,12 +8,14 @@ import {provideHttpClient} from '@angular/common/http';
 import {NavbarComponent} from './shared/components/navbar/navbar.component';
 import {VehicleCardComponent} from './features/vehicles/components/vehicle-card/vehicle-card.component';
 import {VehicleDetailComponent} from './features/vehicles/pages/vehicle-detail/vehicle-detail.component';
+import {FormsModule} from '@angular/forms';
 
 @NgModule({
   declarations:[AppComponent,VehicleListComponent ,
     NavbarComponent , VehicleCardComponent,
     VehicleDetailComponent],
-  imports:[BrowserModule , RouterModule.forRoot(routes)],
+  imports:[BrowserModule , RouterModule.forRoot(routes),
+    FormsModule],
   providers: [provideHttpClient()],
   bootstrap: [AppComponent]
 })
