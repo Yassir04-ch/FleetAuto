@@ -11,12 +11,14 @@ import {Vehicle} from '../../../../core/models/vehicle.model';
 export class VehicleListComponent implements OnInit{
 
   vehicles: Vehicle[] = [];
-  loading = false;
-  errur = '';
-  searchTerm = '';
-  selectedCategory = '';
-  selectedAvailability = '';
-  selectedSort = '';
+  loading:boolean = false;
+  errur:string = '';
+  searchTerm:string = '';
+  selectedCategory:string = '';
+  selectedAvailability:string = '';
+  selectedSort:string = '';
+  currentPage:number = 1;
+  itemPages:number = 6;
 
   constructor(private vehicleService: VehicleService) {}
 
@@ -65,5 +67,28 @@ export class VehicleListComponent implements OnInit{
     this.selectedAvailability = '';
     this.selectedSort = '';
   }
+
+  get totalPages():number{
+    return Math.ceil(this.filteredVehicles.length / this.itemPages);
+  }
+
+  get paginateVehicles():Vehicle[] {
+    const starIndex : number = (this.currentPage - 1 ) * this.itemPages;
+    const endIndex : number = starIndex + this.itemPages;
+    return this.filteredVehicles.slice(starIndex , endIndex);
+  }
+
+  nextPage(): void {
+    if (this.currentPage < this.totalPages) {
+      this.currentPage++;
+    }
+  }
+
+  previousPage(): void {
+    if (this.currentPage > 1) {
+      this.currentPage--;
+    }
+  }
+
 }
 

@@ -34,7 +34,13 @@
 </p>
 <div>
   <app-vehicle-card
-    *ngFor="let vehicle of filteredVehicles"
+    *ngFor="let vehicle of paginateVehicles"
     [vehicle]="vehicle">
   </app-vehicle-card>
+</div>
+
+<div>
+  <button (click) = "previousPage()" [disabled]="currentPage === 1">Previous</button>
+  <span>Page {{ currentPage }} / {{ totalPages }}</span>
+  <button (click)="nextPage()" [disabled]="currentPage === totalPages || totalPages === 0">next</button>
 </div>
