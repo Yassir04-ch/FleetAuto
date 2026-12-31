@@ -58,4 +58,12 @@ export class VehicleListComponent implements OnInit{
         }
       })
     }
+
+  resetFilters(): void {
+    this.searchTerm = '';
+    this.selectedCategory = '';
+    this.selectedAvailability = '';
+    this.selectedSort = '';
+  }
 }
+
