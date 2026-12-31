@@ -1,8 +1,9 @@
-import { Component } from '@angular/core';
+import { Component , OnInit } from '@angular/core';
 import {FormControl, FormGroup, Validators} from '@angular/forms';
 import {Router} from '@angular/router';
 import {VehicleService} from '../../../../core/services/vehicle.service';
 import {Vehicle} from '../../../../core/models/vehicle.model';
+import {ActivatedRoute} from '@angular/router';
 
 @Component({
   selector: 'app-vehicle-form',
@@ -10,10 +11,10 @@ import {Vehicle} from '../../../../core/models/vehicle.model';
   templateUrl: './vehicle-form.component.html',
   styleUrl: './vehicle-form.component.css'
 })
-export class VehicleFormComponent {
-  constructor(private router:Router , private vehicleService : VehicleService) {
+export class VehicleFormComponent implements OnInit{
+  constructor(private router:Router , private vehicleService : VehicleService,private activRoute:ActivatedRoute) {
   }
-
+  isEditMode: boolean = false;
 
   vehicleForm = new FormGroup({
     brand:new FormControl('',Validators.required),
@@ -31,12 +32,32 @@ export class VehicleFormComponent {
     if (this.vehicleForm.valid) {
       const vehicle = this.vehicleForm.value as Vehicle;
 
-      this.vehicleService.addVehicle(vehicle).subscribe({
-        next: () => {
-          this.router.navigate(['/vehicles']);
-        },
-        error: (err) => {
-          console.error('Erreur lors de l’ajout du véhicule', err);
+      const id = this.activRoute.snapshot.paramMap.get('id');
+
+      if (id) {
+        this.vehicleService.updateVehicle(Number(id), vehicle).subscribe({
+          next: () => {
+            this.router.navigate(['/vehicles']);
+          }
+        });
+      } else {
+        this.vehicleService.addVehicle(vehicle).subscribe({
+          next: () => {
+            this.router.navigate(['/vehicles']);
+          }
+        });
+      }
+    }
+  }
+
+  ngOnInit(): void {
+    const id = this.activRoute.snapshot.paramMap.get('id');
+
+    if (id) {
+      this.isEditMode = true;
+      this.vehicleService.getVehicleById(Number(id)).subscribe({
+        next: (data) => {
+          this.vehicleForm.patchValue(data);
         }
       });
     }

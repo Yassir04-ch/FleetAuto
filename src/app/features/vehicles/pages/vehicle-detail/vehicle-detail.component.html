@@ -18,4 +18,7 @@
     {{ vehicle.available ? 'Disponible' : 'Non disponible' }}
   </p>
 
+  <button [routerLink]="['/vehicles', vehicle.id, 'edit']">
+    Modifier
+  </button>
 </div>

@@ -9,7 +9,11 @@ export const routes: Routes = [
     component : VehicleListComponent
   },
   { path: 'vehicles/new',
-    component: VehicleFormComponent },
+    component: VehicleFormComponent
+  },
+  { path: 'vehicles/:id/edit',
+    component: VehicleFormComponent
+  },
   {
     path:'vehicles/:id',
     component: VehicleDetailComponent
