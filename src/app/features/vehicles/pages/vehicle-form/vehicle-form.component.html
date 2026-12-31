@@ -1,0 +1,59 @@
+<form [formGroup]="vehicleForm" (ngSubmit)="onSubmit()">
+
+  <div>
+    <label>Brand</label>
+    <input type="text" formControlName="brand">
+  </div>
+
+  <div>
+    <label>Model</label>
+    <input type="text" formControlName="model">
+  </div>
+
+  <div>
+    <label>Category</label>
+    <select formControlName="category">
+      <option value="">Select category</option>
+      <option value="Citadine">Citadine</option>
+      <option value="Berline">Berline</option>
+      <option value="SUV">SUV</option>
+      <option value="Utilitaire">Utilitaire</option>
+      <option value="Luxe">Luxe</option>
+    </select>
+  </div>
+
+  <div>
+    <label>Year</label>
+    <input type="number" formControlName="year">
+  </div>
+
+  <div>
+    <label>Plate Number</label>
+    <input type="text" formControlName="plateNumber">
+  </div>
+
+  <div>
+    <label>Price Per Day</label>
+    <input type="number" formControlName="pricePerDay">
+  </div>
+
+  <div>
+    <label>Mileage</label>
+    <input type="number" formControlName="mileage">
+  </div>
+
+  <div>
+    <label>Available</label>
+    <input type="checkbox" formControlName="available">
+  </div>
+
+  <div>
+    <label>Image URL</label>
+    <input type="text" formControlName="image">
+  </div>
+
+  <button type="submit" [disabled]="vehicleForm.invalid">
+    Ajouter véhicule
+  </button>
+
+</form>

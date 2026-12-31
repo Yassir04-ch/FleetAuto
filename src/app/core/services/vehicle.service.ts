@@ -17,4 +17,8 @@ export class VehicleService {
   getVehicleById(id: number): Observable<Vehicle> {
     return this.http.get<Vehicle>(`${this.apiUrl}/${id}`);
   }
+
+  addVehicle(vehicle: Vehicle):Observable<Vehicle>{
+    return this.http.post<Vehicle>(this.apiUrl,vehicle)
+  }
 }

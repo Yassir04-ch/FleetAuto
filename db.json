@@ -143,6 +143,18 @@
       "mileage": 15000,
       "available": false,
       "image": "https://placehold.co/600x400?text=Ford+Transit"
+    },
+    {
+      "brand": "BMW",
+      "model": "IX",
+      "category": "Luxe",
+      "year": 2026,
+      "plateNumber": "563456-B-4",
+      "pricePerDay": 900,
+      "mileage": 20000,
+      "available": true,
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS5xi6zjD6tsh3ot6t8j5Tfk2ltSnRJY54juV4lKUX6RHWh37yq8R33XsNi&s=10",
+      "id": 13
     }
   ]
 }
