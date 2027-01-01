@@ -17,6 +17,9 @@
     Disponibilité :
     {{ vehicle.available ? 'Disponible' : 'Non disponible' }}
   </p>
+  <button (click)="toggleAvailability()">
+    {{ vehicle.available ? 'Louer' : 'Rendre' }}
+  </button>
   <button (click)="delete()">
     Supprimer
   </button>

@@ -14,9 +14,21 @@ export class VehicleCardComponent {
   @Input() vehicle! : Vehicle;
 
   delete():void{
-    this.vehicleService.deleteVehicle(this.vehicle.id).subscribe({
-      next:()=>{
-        console.log('vehicule supprimé')
+    const confirmed = confirm('Voulez-vous vraiment supprimer ce véhicule ?');
+    if(confirmed){
+      this.vehicleService.deleteVehicle(this.vehicle.id).subscribe({
+        next:()=>{
+          console.log('vehicule supprimé')
+        }
+      });
+    }
+  }
+
+  toggleAvailability():void{
+    const newAvailability = !this.vehicle.available;
+    this.vehicleService.toggleAvailability(this.vehicle.id , newAvailability).subscribe({
+      next : (up) =>{
+        this.vehicle.available = up.available;
       }
     });
   }
