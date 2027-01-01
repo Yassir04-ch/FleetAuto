@@ -17,6 +17,15 @@
     Disponibilité :
     {{ vehicle.available ? 'Disponible' : 'Non disponible' }}
   </p>
+
+  <p *ngIf="successMessage" style="color: green">
+    {{ successMessage }}
+  </p>
+
+  <p *ngIf="errorMessage" style="color: red">
+    {{ errorMessage }}
+  </p>
+
   <button (click)="toggleAvailability()">
     {{ vehicle.available ? 'Louer' : 'Rendre' }}
   </button>

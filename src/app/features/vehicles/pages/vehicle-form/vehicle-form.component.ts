@@ -37,13 +37,21 @@ export class VehicleFormComponent implements OnInit{
       if (id) {
         this.vehicleService.updateVehicle(Number(id), vehicle).subscribe({
           next: () => {
+            alert('Véhicule modifié avec succès');
             this.router.navigate(['/vehicles']);
+          },
+          error: () => {
+            alert('Erreur lors de la modification du véhicule');
           }
         });
       } else {
         this.vehicleService.addVehicle(vehicle).subscribe({
           next: () => {
+            alert('Véhicule ajouté avec succès');
             this.router.navigate(['/vehicles']);
+          },
+          error: () => {
+            alert('Erreur lors de l’ajout du véhicule');
           }
         });
       }

@@ -9,6 +9,8 @@ import {VehicleService} from '../../../../core/services/vehicle.service';
   styleUrl: './vehicle-card.component.css'
 })
 export class VehicleCardComponent {
+  successMessage: string = '';
+  errorMessage: string = '';
   constructor(private vehicleService : VehicleService) {
   }
   @Input() vehicle! : Vehicle;
@@ -17,8 +19,13 @@ export class VehicleCardComponent {
     const confirmed = confirm('Voulez-vous vraiment supprimer ce véhicule ?');
     if(confirmed){
       this.vehicleService.deleteVehicle(this.vehicle.id).subscribe({
-        next:()=>{
-          console.log('vehicule supprimé')
+        next: () => {
+          this.successMessage = 'Véhicule supprimé avec succès';
+          this.errorMessage = '';
+        },
+        error: () => {
+          this.errorMessage = 'Erreur lors de la suppression du véhicule';
+          this.successMessage = '';
         }
       });
     }
@@ -29,6 +36,12 @@ export class VehicleCardComponent {
     this.vehicleService.toggleAvailability(this.vehicle.id , newAvailability).subscribe({
       next : (up) =>{
         this.vehicle.available = up.available;
+        this.successMessage = newAvailability ?'vehicle rendu avec succès' : 'Véhicule loué avec succès';
+        this.errorMessage = '';
+      },
+      error :()=>{
+        this.errorMessage = 'Erreur lors de la modification de disponibilité';
+        this.successMessage = '';
       }
     });
   }
