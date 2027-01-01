@@ -20,10 +20,10 @@ export class VehicleFormComponent implements OnInit{
     brand:new FormControl('',Validators.required),
     model: new FormControl('', Validators.required),
     category: new FormControl('', Validators.required),
-    year: new FormControl(2026, Validators.required),
-    plateNumber: new FormControl('', Validators.required),
-    pricePerDay: new FormControl(0, Validators.required),
-    mileage: new FormControl(0, Validators.required),
+    year: new FormControl(2026,[ Validators.required ,Validators.min(2000),Validators.max(2027)]),
+    plateNumber: new FormControl('', [Validators.required, Validators.pattern(/^[0-9]{1,5}-[A-Z]-[0-9]{1,2}$/)]),
+    pricePerDay: new FormControl(0,[ Validators.required , Validators.min(0.01)]),
+    mileage: new FormControl(0, [Validators.required, Validators.min(0)]),
     available: new FormControl(true),
     image: new FormControl('', Validators.required)
   })

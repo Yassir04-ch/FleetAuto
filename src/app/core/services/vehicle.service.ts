@@ -25,4 +25,7 @@ export class VehicleService {
   updateVehicle(id:number , vehicle:Vehicle):Observable<Vehicle>{
     return this.http.put<Vehicle>(`${this.apiUrl}/${id}`,vehicle);
   }
+  deleteVehicle(id: number):Observable<void>{
+    return this.http.delete<void>(`${this.apiUrl}/${id}`)
+  }
 }

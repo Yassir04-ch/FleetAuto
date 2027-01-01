@@ -25,6 +25,22 @@
   <div>
     <label>Year</label>
     <input type="number" formControlName="year">
+
+    <div *ngIf="vehicleForm.get('year')?.invalid && vehicleForm.get('year')?.touched">
+
+      <p *ngIf="vehicleForm.get('year')?.errors?.['required']">
+        L'année est obligatoire.
+      </p>
+
+      <p *ngIf="vehicleForm.get('year')?.errors?.['min']">
+        L'année doit être supérieure ou égale à 2000.
+      </p>
+
+      <p *ngIf="vehicleForm.get('year')?.errors?.['max']">
+        L'année doit être inférieure ou égale à 2027.
+      </p>
+
+    </div>
   </div>
 
   <div>
@@ -52,8 +68,6 @@
     <input type="text" formControlName="image">
   </div>
 
-  <button type="submit" [disabled]="vehicleForm.invalid">
-    Ajouter véhicule
-  </button>
+  <button type="submit" [disabled]="vehicleForm.invalid"> {{ isEditMode ? 'Modifier véhicule' : 'Ajouter véhicule' }}  </button>
 
 </form>
