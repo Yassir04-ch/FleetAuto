@@ -1,13 +1,22 @@
+
 <form [formGroup]="vehicleForm" (ngSubmit)="onSubmit()">
 
   <div>
     <label>Brand</label>
     <input type="text" formControlName="brand">
+
+    <p *ngIf="vehicleForm.get('brand')?.invalid && vehicleForm.get('brand')?.touched">
+      La marque est obligatoire.
+    </p>
   </div>
 
   <div>
     <label>Model</label>
     <input type="text" formControlName="model">
+
+    <p *ngIf="vehicleForm.get('model')?.invalid && vehicleForm.get('model')?.touched">
+      Le modèle est obligatoire.
+    </p>
   </div>
 
   <div>
@@ -20,6 +29,10 @@
       <option value="Utilitaire">Utilitaire</option>
       <option value="Luxe">Luxe</option>
     </select>
+
+    <p *ngIf="vehicleForm.get('category')?.invalid && vehicleForm.get('category')?.touched">
+      La catégorie est obligatoire.
+    </p>
   </div>
 
   <div>
@@ -27,7 +40,6 @@
     <input type="number" formControlName="year">
 
     <div *ngIf="vehicleForm.get('year')?.invalid && vehicleForm.get('year')?.touched">
-
       <p *ngIf="vehicleForm.get('year')?.errors?.['required']">
         L'année est obligatoire.
       </p>
@@ -39,23 +51,52 @@
       <p *ngIf="vehicleForm.get('year')?.errors?.['max']">
         L'année doit être inférieure ou égale à 2027.
       </p>
-
     </div>
   </div>
 
   <div>
     <label>Plate Number</label>
     <input type="text" formControlName="plateNumber">
+
+    <div *ngIf="vehicleForm.get('plateNumber')?.invalid && vehicleForm.get('plateNumber')?.touched">
+      <p *ngIf="vehicleForm.get('plateNumber')?.errors?.['required']">
+        L'immatriculation est obligatoire.
+      </p>
+
+      <p *ngIf="vehicleForm.get('plateNumber')?.errors?.['pattern']">
+        Format invalide. Exemple : 12345-A-6.
+      </p>
+    </div>
   </div>
 
   <div>
     <label>Price Per Day</label>
     <input type="number" formControlName="pricePerDay">
+
+    <div *ngIf="vehicleForm.get('pricePerDay')?.invalid && vehicleForm.get('pricePerDay')?.touched">
+      <p *ngIf="vehicleForm.get('pricePerDay')?.errors?.['required']">
+        Le tarif journalier est obligatoire.
+      </p>
+
+      <p *ngIf="vehicleForm.get('pricePerDay')?.errors?.['min']">
+        Le tarif journalier doit être supérieur à zéro.
+      </p>
+    </div>
   </div>
 
   <div>
     <label>Mileage</label>
     <input type="number" formControlName="mileage">
+
+    <div *ngIf="vehicleForm.get('mileage')?.invalid && vehicleForm.get('mileage')?.touched">
+      <p *ngIf="vehicleForm.get('mileage')?.errors?.['required']">
+        Le kilométrage est obligatoire.
+      </p>
+
+      <p *ngIf="vehicleForm.get('mileage')?.errors?.['min']">
+        Le kilométrage doit être supérieur ou égal à zéro.
+      </p>
+    </div>
   </div>
 
   <div>
@@ -66,8 +107,14 @@
   <div>
     <label>Image URL</label>
     <input type="text" formControlName="image">
+
+    <p *ngIf="vehicleForm.get('image')?.invalid && vehicleForm.get('image')?.touched">
+      L'URL de l'image est obligatoire.
+    </p>
   </div>
 
-  <button type="submit" [disabled]="vehicleForm.invalid"> {{ isEditMode ? 'Modifier véhicule' : 'Ajouter véhicule' }}  </button>
+  <button type="submit" [disabled]="vehicleForm.invalid">
+    {{ isEditMode ? 'Modifier véhicule' : 'Ajouter véhicule' }}
+  </button>
 
 </form>
