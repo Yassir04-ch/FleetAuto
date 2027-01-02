@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import {Component, signal , computed} from '@angular/core';
 import {Vehicle} from '../../../../core/models/vehicle.model';
 import {ActivatedRoute} from '@angular/router';
 import {OnInit} from '@angular/core';
@@ -13,6 +13,12 @@ import {VehicleService} from '../../../../core/services/vehicle.service';
 export class VehicleDetailComponent implements OnInit{
 
   vehicle? :Vehicle;
+  numberDays = signal(1);
+  pricePerDay = signal(0);
+
+  totalCost = computed(()=>{
+    return this.numberDays() * this.pricePerDay();
+  });
 
   constructor(private route: ActivatedRoute , private vehicleService: VehicleService) {
 
@@ -23,6 +29,7 @@ export class VehicleDetailComponent implements OnInit{
     this.vehicleService.getVehicleById(id).subscribe({
       next: (data) => {
         this.vehicle = data;
+        this.pricePerDay.set(data.pricePerDay);
       }
     });
   }

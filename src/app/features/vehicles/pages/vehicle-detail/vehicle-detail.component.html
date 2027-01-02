@@ -18,6 +18,21 @@
     {{ vehicle.available ? 'Disponible' : 'Non disponible' }}
   </p>
 
+  <div>
+    <label>Nombre de jours :</label>
+    <input
+      type="number"
+      min="1"
+      [value]="numberDays()"
+      (input)="numberDays.set(+$any($event.target).value)"
+    />
+  </div>
+  <div>
+    <h3>Coût total :</h3>
+
+    <p>{{ totalCost() }} DH</p>
+  </div>
+
   <button [routerLink]="['/vehicles', vehicle.id, 'edit']">
     Modifier
   </button>
