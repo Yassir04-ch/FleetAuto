@@ -1,0 +1,16 @@
+<h2>Nombre total des véhicules</h2>
+<p>{{ totalVehicles() }}</p>
+<h2>Nombre total des véhicules disponibles</h2>
+<p>{{ availableVehicles() }}</p>
+<h2>Nombre de véhicules loués</h2>
+<p>{{ rentedVehicles() }}</p>
+<h2>Prix moyen par jour</h2>
+<p>{{ averageDailyRate() }}</p>
+<h2>Revenu journalier potentiel</h2>
+<p>{{ potentialDailyRevenue() }}</p>
+
+<h2>Distribution par catégorie</h2>
+
+<div *ngFor="let category of categoryCount() | keyvalue">
+  <p>{{ category.key }} : {{ category.value }} véhicule</p>
+</div>

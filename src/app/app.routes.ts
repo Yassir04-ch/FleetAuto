@@ -17,5 +17,11 @@ export const routes: Routes = [
   {
     path:'vehicles/:id',
     component: VehicleDetailComponent
+  },
+  {
+    path:'dashboard',
+    loadComponent:()=>
+      import('./features/dashboard/pages/dashboard/dashboard.component')
+        .then(m=>m.DashboardComponent)
   }
 ];
